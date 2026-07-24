@@ -3,6 +3,8 @@
 (() => {
   const els = {
     content: document.getElementById("content"),
+    contentScroll: document.getElementById("contentScroll"),
+    lessonFooter: document.getElementById("lessonFooter"),
     sidebar: document.getElementById("sidebar"),
     sidebarBackdrop: document.getElementById("sidebarBackdrop"),
     btnToggleSidebar: document.getElementById("btnToggleSidebar"),
@@ -167,6 +169,7 @@
     activeLessonData = found.data;
     els.homeView.hidden = true;
     els.lessonView.hidden = false;
+    els.lessonFooter.hidden = false;
     els.content.classList.add("content-lesson");
     setSidebarMode("lesson");
     els.navLessonIcon.innerHTML = `<i class="${found.data.icon || "fa-solid fa-book"}"></i>`;
@@ -177,17 +180,17 @@
 
   function showChapter(idx) {
     if (!activeLessonData) return;
-    const chapters = Renderer.renderChapter(activeLessonData, idx, els.lessonView);
+    const chapters = Renderer.renderChapter(activeLessonData, idx, els.lessonView, els.lessonFooter);
     activeChapterIndex = Math.max(0, Math.min(idx, chapters.length - 1));
     renderChapterToc(chapters);
     els.navLessonProgress.textContent = `Chapter ${activeChapterIndex + 1} of ${chapters.length}`;
-    els.lessonView.querySelectorAll("[data-chapter-nav]").forEach(btn => {
+    els.lessonFooter.querySelectorAll("[data-chapter-nav]").forEach(btn => {
       btn.addEventListener("click", () => showChapter(activeChapterIndex + (btn.getAttribute("data-chapter-nav") === "next" ? 1 : -1)));
     });
-    els.lessonView.querySelectorAll("[data-chapter-goto]").forEach(btn => {
+    els.lessonFooter.querySelectorAll("[data-chapter-goto]").forEach(btn => {
       btn.addEventListener("click", () => showChapter(Number(btn.getAttribute("data-chapter-goto"))));
     });
-    document.getElementById("content").scrollTop = 0;
+    els.contentScroll.scrollTop = 0;
   }
 
   function renderChapterToc(chapters) {
@@ -206,6 +209,7 @@
     activeLessonData = null;
     els.homeView.hidden = false;
     els.lessonView.hidden = true;
+    els.lessonFooter.hidden = true;
     els.content.classList.remove("content-lesson");
     setSidebarMode("home");
     renderCourseGrid();

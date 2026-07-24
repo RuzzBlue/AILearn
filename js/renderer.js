@@ -245,7 +245,7 @@ const Renderer = (() => {
     const dots = chapters.map((c, i) =>
       `<button class="chapter-dot ${i === idx ? "active" : ""}" data-chapter-goto="${i}" title="${esc(c.title)}"></button>`
     ).join("");
-    return `<div class="chapter-pager">
+    return `<div class="chapter-pager-inner">
       <button class="btn btn-outline-secondary btn-sm" data-chapter-nav="prev" ${idx === 0 ? "disabled" : ""}>
         <i class="fa-solid fa-arrow-left"></i> Previous
       </button>
@@ -256,7 +256,7 @@ const Renderer = (() => {
     </div>`;
   }
 
-  function renderChapter(lesson, chapterIndex, container) {
+  function renderChapter(lesson, chapterIndex, container, footerContainer) {
     const chapters = getChapters(lesson);
     const idx = Math.max(0, Math.min(chapterIndex, chapters.length - 1));
     const chapter = chapters[idx];
@@ -266,8 +266,9 @@ const Renderer = (() => {
         <h2 class="chapter-title">${esc(chapter.title)}</h2>
       </div>`;
     const body = renderSectionsHtml(chapter.sections, lesson.id);
-    container.innerHTML = header + chapterHead + `<div class="chapter-body">${body}</div>` + renderPager(idx, chapters);
+    container.innerHTML = header + chapterHead + `<div class="chapter-body">${body}</div>`;
     wireInteractions(container, lesson.id);
+    if (footerContainer) footerContainer.innerHTML = renderPager(idx, chapters);
     return chapters;
   }
 
