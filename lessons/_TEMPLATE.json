@@ -1,0 +1,91 @@
+{
+  "id": "example-lesson",
+  "title": "Example Lesson Title",
+  "subtitle": "A short one-line summary of what this lesson teaches",
+  "description": "A slightly longer description shown in the library card list.",
+  "tags": [
+    "example",
+    "template"
+  ],
+  "icon": "fa-solid fa-graduation-cap",
+  "author": "AI Assistant",
+  "estimatedTime": "10 min",
+  "difficulty": "Beginner",
+  "sections": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Overview"
+    },
+    {
+      "type": "text",
+      "markdown": "This is a **markdown** paragraph. You can use *italics*, `inline code`, [links](https://example.com), and lists."
+    },
+    {
+      "type": "callout",
+      "style": "info",
+      "title": "Tip",
+      "text": "Callouts are great for tips, warnings, or important notes."
+    },
+    {
+      "type": "steps",
+      "title": "Steps to follow",
+      "items": [
+        {
+          "title": "First step",
+          "description": "Explain what to do first.",
+          "code": ""
+        },
+        {
+          "title": "Second step",
+          "description": "Explain the next action.",
+          "code": "npm install example"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Unordered item one",
+        "Unordered item two"
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Column A",
+        "Column B"
+      ],
+      "rows": [
+        [
+          "Row 1 A",
+          "Row 1 B"
+        ],
+        [
+          "Row 2 A",
+          "Row 2 B"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "language": "javascript",
+      "caption": "example.js",
+      "code": "console.log('Hello world');"
+    },
+    {
+      "type": "checklist",
+      "items": [
+        {
+          "text": "Task one",
+          "checked": false
+        },
+        {
+          "text": "Task two",
+          "checked": false
+        }
+      ]
+    }
+  ]
+}

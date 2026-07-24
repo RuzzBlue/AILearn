@@ -1,0 +1,80 @@
+{
+  "id": "python-virtualenv-setup",
+  "title": "Set Up a Python Virtual Environment",
+  "subtitle": "A clean, repeatable way to isolate project dependencies",
+  "description": "Step-by-step guide to creating, activating, and using a Python virtual environment on any OS.",
+  "tags": ["python", "setup", "beginner", "tools"],
+  "icon": "fa-brands fa-python",
+  "author": "AI Assistant",
+  "estimatedTime": "8 min",
+  "difficulty": "Beginner",
+  "sections": [
+    { "type": "heading", "level": 2, "text": "Why use a virtual environment?" },
+    {
+      "type": "text",
+      "markdown": "A virtual environment keeps each project's Python packages **isolated**, so installing a dependency for one project never breaks another. It's considered a best practice for almost any Python work."
+    },
+    {
+      "type": "callout",
+      "style": "warning",
+      "title": "Before you start",
+      "text": "Make sure Python 3.8+ is installed. Run `python --version` (or `python3 --version`) in your terminal to check."
+    },
+    {
+      "type": "steps",
+      "title": "Create and activate the environment",
+      "items": [
+        {
+          "title": "Create the environment",
+          "description": "Run this inside your project folder. It creates a `.venv` directory with an isolated Python install.",
+          "language": "bash",
+          "code": "python -m venv .venv"
+        },
+        {
+          "title": "Activate it (macOS/Linux)",
+          "description": "Your shell prompt should now show `(.venv)`.",
+          "language": "bash",
+          "code": "source .venv/bin/activate"
+        },
+        {
+          "title": "Activate it (Windows PowerShell)",
+          "description": "If you get an execution policy error, run PowerShell as admin once and use Set-ExecutionPolicy RemoteSigned.",
+          "language": "powershell",
+          "code": ".venv\\Scripts\\Activate.ps1"
+        },
+        {
+          "title": "Install your dependencies",
+          "description": "Now any package you install stays local to this project.",
+          "language": "bash",
+          "code": "pip install -r requirements.txt"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Command", "What it does"],
+      "rows": [
+        ["python -m venv .venv", "Creates a new virtual environment folder"],
+        ["deactivate", "Exits the virtual environment"],
+        ["pip freeze > requirements.txt", "Saves installed packages to a file"],
+        ["pip install -r requirements.txt", "Installs packages from that file"]
+      ]
+    },
+    {
+      "type": "checklist",
+      "title": "Setup checklist",
+      "items": [
+        { "text": "Python 3.8+ installed and on PATH", "checked": false },
+        { "text": "Virtual environment created (.venv folder exists)", "checked": false },
+        { "text": "Environment activated (prompt shows (.venv))", "checked": false },
+        { "text": "Dependencies installed successfully", "checked": false }
+      ]
+    },
+    {
+      "type": "callout",
+      "style": "success",
+      "title": "You're set up",
+      "text": "Remember to activate the environment every time you open a new terminal for this project, and add `.venv/` to your `.gitignore`."
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DoIt — From AI Answers to Action</title>
+<link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- Top bar -->
+  <header class="topbar d-flex align-items-center px-3">
+    <button class="btn btn-icon d-lg-none me-2" id="btnToggleSidebar" title="Toggle library">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="brand d-flex align-items-center gap-2">
+      <div class="brand-mark"><i class="fa-solid fa-route"></i></div>
+      <div class="brand-text">
+        <span class="brand-title">DoIt</span>
+        <span class="brand-sub">AI answers, turned into action</span>
+      </div>
+    </div>
+    <div class="ms-auto d-flex align-items-center gap-2">
+      <button class="btn btn-sm btn-outline-light" id="btnNewLesson" title="Create a lesson from pasted JSON">
+        <i class="fa-solid fa-file-circle-plus"></i> <span class="d-none d-md-inline">New</span>
+      </button>
+      <button class="btn btn-sm btn-outline-light" id="btnImportLesson" title="Import a .json lesson file">
+        <i class="fa-solid fa-file-import"></i> <span class="d-none d-md-inline">Import</span>
+      </button>
+      <button class="btn btn-sm btn-outline-light" id="btnConnectFolder" title="Connect the lessons folder">
+        <i class="fa-solid fa-folder-open"></i> <span class="d-none d-md-inline">Folder</span>
+      </button>
+      <button class="btn btn-icon" id="btnTheme" title="Toggle theme">
+        <i class="fa-solid fa-circle-half-stroke"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-body">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+
+        <!-- Home mode: shown on the library landing page -->
+        <div class="sidebar-panel" id="sidebarHome">
+          <div class="p-3">
+            <div class="sidebar-nav-item active"><i class="fa-solid fa-grip"></i> Course Library</div>
+          </div>
+          <div class="sidebar-stats px-3" id="sidebarStats"></div>
+          <div class="sidebar-hint p-3">
+            <i class="fa-solid fa-lightbulb"></i>
+            Use the search &amp; tag filters on the library page to browse courses. Open one to see its chapters here.
+          </div>
+        </div>
+
+        <!-- Lesson mode: shown while reading a lesson -->
+        <div class="sidebar-panel d-none" id="sidebarLesson">
+          <div class="p-3 pb-2">
+            <button class="btn btn-sm btn-outline-light w-100" id="btnBackToLibrary">
+              <i class="fa-solid fa-arrow-left"></i> Back to Library
+            </button>
+          </div>
+          <div class="lesson-nav-header px-3">
+            <div class="lesson-nav-icon" id="navLessonIcon"><i class="fa-solid fa-book"></i></div>
+            <div class="min-w-0">
+              <div class="lesson-nav-title" id="navLessonTitle"></div>
+              <div class="lesson-nav-progress" id="navLessonProgress"></div>
+            </div>
+          </div>
+          <div class="chapter-toc" id="chapterToc"></div>
+        </div>
+
+        <div class="sidebar-footer p-2">
+          <div class="small text-muted px-2" id="folderStatus">
+            <i class="fa-solid fa-plug-circle-xmark"></i> Folder not connected
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main content -->
+    <main class="content" id="content">
+      <div class="home-view" id="homeView">
+        <div class="home-hero">
+          <div class="home-hero-icon"><i class="fa-solid fa-diagram-project"></i></div>
+          <div class="home-hero-text">
+            <h1>Bridge the gap between an AI's answer and your next action.</h1>
+            <p class="text-muted mb-0">DoIt turns AI explanations into structured, step-by-step courses you can actually follow — 100% locally.</p>
+          </div>
+        </div>
+
+        <div class="how-it-works-strip">
+          <span><i class="fa-solid fa-comments"></i> 1. Ask AI for a DoIt lesson JSON</span>
+          <span><i class="fa-solid fa-file-code"></i> 2. Paste or import the JSON</span>
+          <span><i class="fa-solid fa-flag-checkered"></i> 3. Follow it, chapter by chapter</span>
+          <button class="btn btn-outline-secondary btn-sm ms-auto" id="btnViewSchema"><i class="fa-solid fa-code"></i> View JSON schema</button>
+        </div>
+
+        <div class="library-toolbar">
+          <div class="input-group input-group-sm library-search">
+            <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+            <input type="text" class="form-control" id="searchInput" placeholder="Search courses, tags, descriptions...">
+          </div>
+          <div class="tag-filters" id="tagFilters"></div>
+          <div class="ms-auto d-flex gap-2">
+            <button class="btn btn-outline-primary btn-sm" id="btnLoadDemo"><i class="fa-solid fa-wand-magic-sparkles"></i> Load demo</button>
+            <button class="btn btn-primary btn-sm" id="btnConnectFolder2"><i class="fa-solid fa-folder-open"></i> Connect folder</button>
+          </div>
+        </div>
+
+        <div class="course-grid" id="courseGrid"></div>
+        <div class="text-center text-muted small py-5" id="libraryEmpty" style="display:none;">
+          <i class="fa-solid fa-book-open fa-2x mb-3 d-block"></i>
+          No lessons yet.<br>Connect your <code>lessons</code> folder, import a JSON, or create a new one.
+        </div>
+      </div>
+
+      <article class="lesson" id="lessonView" hidden></article>
+    </main>
+  </div>
+</div>
+
+<!-- Toast host -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastHost" style="z-index:1080;"></div>
+
+<!-- Modal: New Lesson (paste JSON) -->
+<div class="modal fade" id="modalNewLesson" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-file-circle-plus me-2"></i>Create Lesson from JSON</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted small">Paste JSON produced by an AI (using the DoIt lesson schema) below. It will be validated and saved as a new file in your <code>lessons</code> folder.</p>
+        <textarea class="form-control code-textarea" id="newLessonJson" rows="16" placeholder='{"id": "my-lesson", "title": "...", "sections": [...] }' spellcheck="false"></textarea>
+        <div class="invalid-feedback d-block" id="newLessonError" style="display:none !important;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" id="btnPasteExample"><i class="fa-solid fa-file-lines"></i> Load Example</button>
+        <button class="btn btn-outline-info" id="btnValidateJson"><i class="fa-solid fa-check-double"></i> Validate</button>
+        <button class="btn btn-primary" id="btnSaveNewLesson"><i class="fa-solid fa-floppy-disk"></i> Save Lesson</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: JSON Schema Help -->
+<div class="modal fade" id="modalSchema" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-code me-2"></i>DoIt Lesson JSON Schema</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="schemaBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- hidden file input for import -->
+<input type="file" id="importFileInput" accept=".json,application/json" multiple hidden>
+
+<script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="vendor/marked/marked.min.js"></script>
+<script src="vendor/dompurify/purify.min.js"></script>
+<script src="js/schema.js"></script>
+<script src="js/demo-lesson.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
