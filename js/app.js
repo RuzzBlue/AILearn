@@ -2,6 +2,7 @@
 
 (() => {
   const els = {
+    content: document.getElementById("content"),
     sidebar: document.getElementById("sidebar"),
     sidebarBackdrop: document.getElementById("sidebarBackdrop"),
     btnToggleSidebar: document.getElementById("btnToggleSidebar"),
@@ -156,6 +157,7 @@
   function setSidebarMode(mode) {
     els.sidebarHome.classList.toggle("d-none", mode !== "home");
     els.sidebarLesson.classList.toggle("d-none", mode !== "lesson");
+    els.sidebar.classList.toggle("d-none", mode === "home");
   }
 
   function selectLesson(id, chapterIndex = 0) {
@@ -165,6 +167,7 @@
     activeLessonData = found.data;
     els.homeView.hidden = true;
     els.lessonView.hidden = false;
+    els.content.classList.add("content-lesson");
     setSidebarMode("lesson");
     els.navLessonIcon.innerHTML = `<i class="${found.data.icon || "fa-solid fa-book"}"></i>`;
     els.navLessonTitle.textContent = found.data.title || "Untitled";
@@ -203,6 +206,7 @@
     activeLessonData = null;
     els.homeView.hidden = false;
     els.lessonView.hidden = true;
+    els.content.classList.remove("content-lesson");
     setSidebarMode("home");
     renderCourseGrid();
   }
@@ -361,11 +365,23 @@
   els.btnViewSchema.addEventListener("click", () => {
     els.schemaBody.innerHTML = buildSchemaHtml();
     modalSchema.show();
+    const btnCopyPrompt = document.getElementById("btnCopyAiPrompt");
+    if (btnCopyPrompt) {
+      btnCopyPrompt.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(buildAiPromptText());
+          toast("AI prompt copied to clipboard.", "success", "fa-circle-check");
+        } catch {
+          toast("Could not copy automatically. Select and copy manually.", "danger", "fa-triangle-exclamation");
+        }
+      });
+    }
   });
 
   // ---- Init ----
   (async function init() {
     setFolderStatus();
+    setSidebarMode("home");
     const restored = await Storage.tryRestoreHandle();
     setFolderStatus();
     await loadLibrary();

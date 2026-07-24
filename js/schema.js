@@ -58,11 +58,33 @@ const LESSON_ROOT_DOC = [
   { field: "sections", desc: "Array of section objects rendered in order (see below)." }
 ];
 
+function buildAiPromptText(){
+  const rootDesc = LESSON_ROOT_DOC.map(r => `- ${r.field}: ${r.desc}`).join("\n");
+  const secDesc = SECTION_TYPES_DOC.map(r => `- ${r.type}: ${r.desc}`).join("\n");
+  return `I want you to answer as a "DoIt lesson" - a single JSON object I can import into my DoIt app so your answer renders as an interactive, step-by-step course instead of plain chat text.
+
+Reply with ONLY a valid JSON object (no markdown fences, no extra commentary) matching this exact structure:
+
+ROOT FIELDS:
+${rootDesc}
+
+SECTION TYPES (each entry in "sections" has a "type" plus its own fields):
+${secDesc}
+
+FULL EXAMPLE (structure to follow):
+${JSON.stringify(LESSON_EXAMPLE, null, 2)}
+
+Now, using this exact schema, create a lesson about: [DESCRIBE THE TOPIC OR PASTE YOUR QUESTION HERE]
+
+Break the content into clear sections using "heading" entries (level 2) so it naturally divides into chapters (e.g. Introduction, Why it matters, How it works, etc.), and use the most fitting section types (steps, code, checklist, table, callout, etc.) instead of dumping everything into plain text.`;
+}
+
 function buildSchemaHtml(){
   let rows = LESSON_ROOT_DOC.map(r => `<tr><td><code>${r.field}</code></td><td>${r.desc}</td></tr>`).join("");
   let secRows = SECTION_TYPES_DOC.map(r => `<tr><td><code>${r.type}</code></td><td>${r.desc}</td></tr>`).join("");
   return `
-  <p class="text-muted">Give this schema to an AI assistant and ask it to answer using this exact JSON structure. Then paste the result into <strong>New Lesson</strong> or save it as a <code>.json</code> file and use <strong>Import</strong>.</p>
+  <p class="text-muted">Give this schema to an AI assistant and ask it to answer using this exact JSON structure. Then paste the result into <strong>New Lesson</strong> or save it as a <code>.json</code> file and use <strong>Import</strong>. Just copy this ready for AI prompt:</p>
+  <button type="button" class="btn btn-sm btn-outline-info mb-3" id="btnCopyAiPrompt"><i class="fa-regular fa-copy"></i> Copy AI prompt</button>
   <h6 class="mt-3">Root fields</h6>
   <div class="table-wrap mb-3"><table class="table-doit"><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody>${rows}</tbody></table></div>
   <h6>Section types (<code>sections[].type</code>)</h6>
