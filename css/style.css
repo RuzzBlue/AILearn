@@ -177,6 +177,8 @@ body{
 
 /* Lesson rendering */
 .lesson{max-width:900px;margin:0 auto;}
+.content.content-lesson{display:flex;flex-direction:column;}
+.content.content-lesson .lesson{flex:1;display:flex;flex-direction:column;min-height:100%;width:100%;}
 .lesson-header{
   border-bottom:1px solid var(--border);
   padding-bottom:20px;margin-bottom:24px;
@@ -189,7 +191,7 @@ body{
 .chapter-head{margin-bottom:22px;}
 .chapter-eyebrow{color:var(--accent);font-weight:700;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;}
 .chapter-title{font-size:1.6rem;font-weight:800;margin:4px 0 0;}
-.chapter-body{min-height:120px;}
+.chapter-body{min-height:120px;flex:1;}
 
 .chapter-pager{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
