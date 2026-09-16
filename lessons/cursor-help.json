@@ -1,0 +1,430 @@
+{
+  "id": "cursor-help",
+  "title": "Cursor Help: Agent, Cloud, CLI, and Bugbot",
+  "subtitle": "A practical map of Cursor products, shortcuts, and official help",
+  "description": "Learn how Cursor Desktop, Agent modes, Cloud Agents, the CLI, and Bugbot fit together — plus rules, skills, shortcuts, and where to get official support.",
+  "tags": [
+    "cursor",
+    "tools",
+    "productivity",
+    "help"
+  ],
+  "icon": "fa-solid fa-circle-question",
+  "author": "Cursor Docs",
+  "estimatedTime": "15 min",
+  "difficulty": "Beginner",
+  "sections": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What Cursor is"
+    },
+    {
+      "type": "text",
+      "markdown": "Cursor is an AI coding environment. The **Desktop** app is the local editor. **Agent** can search the repo, edit files, run commands, and show diffs. **Cloud Agents** do the same kind of work in an isolated VM and can open a pull request. The **CLI** (`agent`) brings those modes into the terminal. **Bugbot** reviews pull requests for bugs, security issues, and quality problems."
+    },
+    {
+      "type": "cards",
+      "columns": 3,
+      "items": [
+        {
+          "icon": "fa-solid fa-laptop-code",
+          "title": "Desktop",
+          "text": "Local editor plus Agent, Ask, Plan, and Debug. Open a folder and work in your own repo."
+        },
+        {
+          "icon": "fa-solid fa-cloud",
+          "title": "Cloud Agents",
+          "text": "Isolated cloud VMs that clone the repo, install deps, test, and open PRs. Your laptop does not need to stay online."
+        },
+        {
+          "icon": "fa-solid fa-terminal",
+          "title": "CLI & Bugbot",
+          "text": "Run Agent from the terminal, or let Bugbot comment on pull requests automatically or on demand."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "style": "info",
+      "title": "Official sources first",
+      "text": "This lesson summarizes public Cursor docs. Features and pricing change — when something conflicts, trust the official pages linked below."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Where to get official help"
+    },
+    {
+      "type": "text",
+      "markdown": "Start with the product docs, then the Help Center for how-tos and troubleshooting. Use the forum for community help and bug reports. Account and billing questions belong in the Help Center billing section."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Resource",
+        "Use it for",
+        "URL"
+      ],
+      "rows": [
+        [
+          "Cursor Docs",
+          "Product reference: Agent, Cloud Agents, CLI, rules, skills, Bugbot, teams",
+          "https://cursor.com/docs"
+        ],
+        [
+          "Quickstart",
+          "Install and make a first useful change",
+          "https://cursor.com/docs/get-started/quickstart"
+        ],
+        [
+          "Help Center",
+          "How-to answers and troubleshooting",
+          "https://cursor.com/help/getting-started/install"
+        ],
+        [
+          "Models & Pricing",
+          "Models, usage, and plan pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "Download",
+          "Desktop installer",
+          "https://cursor.com/download"
+        ],
+        [
+          "Forum",
+          "Community help and bug reports",
+          "https://forum.cursor.com"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Report a product bug",
+      "items": [
+        {
+          "title": "Collect version and OS",
+          "description": "In the app, open **Cursor → About Cursor**. Note the version and your operating system."
+        },
+        {
+          "title": "Copy the Request ID",
+          "description": "In the chat `...` menu, choose **Copy Request ID**. Include the steps to reproduce."
+        },
+        {
+          "title": "File it in the right place",
+          "description": "Follow [Reporting a bug](https://cursor.com/help/troubleshooting/reporting-bugs). For billing, use the [Help Center billing section](https://cursor.com/help/account-and-billing/pricing) and contact support from there."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Desktop Agent and chat modes"
+    },
+    {
+      "type": "text",
+      "markdown": "Open a folder, then use Agent to search, edit, run terminal commands, and review diffs. The **Agents Window** (Command Palette → **Open Agents Window**) manages many agents across local, cloud, and remote work. Switch back with **Open IDE**."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Mode",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Agent",
+          "Default. Can edit files and run commands."
+        ],
+        [
+          "Ask",
+          "Read-only answers. Does not change the repo."
+        ],
+        [
+          "Plan",
+          "Researches and waits for approval before building."
+        ],
+        [
+          "Debug",
+          "For bugs that need runtime evidence."
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "style": "info",
+      "title": "Switching modes",
+      "text": "Use **Shift+Tab** or the mode picker. You can also open the mode menu with **Cmd+.** (Mac) or **Ctrl+.** (Windows/Linux)."
+    },
+    {
+      "type": "steps",
+      "title": "Start a useful Agent chat",
+      "items": [
+        {
+          "title": "Open Agent",
+          "description": "Mac: **Cmd+I** or **Cmd+L**. Windows/Linux: **Ctrl+I** or **Ctrl+L**."
+        },
+        {
+          "title": "Point at context",
+          "description": "Type `@` to attach files, folders, or other context — for example `@auth.ts`."
+        },
+        {
+          "title": "State the goal and constraints",
+          "description": "Say what to change, what must stay the same, and how you will know it worked (tests, a page, a command)."
+        },
+        {
+          "title": "Review diffs, then undo if needed",
+          "description": "Watch the diff view. Hover a previous message and choose **Restore Checkpoint** to roll files back. Checkpoints are local undo for Agent edits, not a substitute for Git."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Cloud Agents"
+    },
+    {
+      "type": "text",
+      "markdown": "Cloud Agents run in an isolated cloud VM: they clone the repo, install dependencies, run tests, and can open a pull request. They do not need your laptop to stay online. Kick them off from Desktop (choose **Cloud** under the agent input), [cursor.com/agents](https://cursor.com/agents), Slack (`@cursor`), GitHub or Bitbucket (`@cursor` on a PR or issue), Linear, or the API."
+    },
+    {
+      "type": "callout",
+      "style": "warning",
+      "title": "Requirements",
+      "text": "Cloud Agents need a **paid plan** and connected source control. An admin must connect GitHub, GitLab, Bitbucket, or Azure DevOps first. This product was formerly called Background Agents."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Move to Cloud** sends conversation context, not uncommitted local files.",
+        "Use Cloud when the task needs a clean clone, longer runtime, or a PR without tying up your machine.",
+        "Use Desktop Agent when you need local files, a running app, or tight back-and-forth in the editor.",
+        "Docs: [Cloud Agents](https://cursor.com/docs/cloud-agent) and [Cloud Agents help](https://cursor.com/help/ai-features/cloud-agents)."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "CLI"
+    },
+    {
+      "type": "text",
+      "markdown": "The Cursor CLI (`agent`) runs interactive sessions with Plan, Ask, and Agent modes, plus a headless/print mode for scripts and CI. Prefix a message with `&` to hand the work to a Cloud Agent."
+    },
+    {
+      "type": "tabs",
+      "items": [
+        {
+          "label": "macOS / Linux",
+          "markdown": "Install with:\n\n```bash\ncurl https://cursor.com/install -fsS | bash\n```\n\nThen run `agent` in a project directory. See [CLI overview](https://cursor.com/docs/cli/overview)."
+        },
+        {
+          "label": "Windows",
+          "markdown": "In PowerShell:\n\n```powershell\nirm 'https://cursor.com/install?win32=true' | iex\n```\n\nThen run `agent` in a project directory. See [CLI overview](https://cursor.com/docs/cli/overview)."
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "language": "bash",
+      "caption": "Install Cursor CLI (macOS / Linux)",
+      "code": "curl https://cursor.com/install -fsS | bash"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Bugbot"
+    },
+    {
+      "type": "text",
+      "markdown": "Bugbot reviews pull requests and comments on bugs, security issues, and quality problems. It can run on every PR update, or on demand with `cursor review` or `bugbot run`. Configure it in **Automations** after connecting GitHub, GitLab, Bitbucket, or Azure DevOps."
+    },
+    {
+      "type": "callout",
+      "style": "warning",
+      "title": "Rules vs Bugbot",
+      "text": "Project rules in `.cursor/rules/` do **not** apply to Bugbot. Use `.cursor/BUGBOT.md` or Automations rules instead. Docs: [Bugbot](https://cursor.com/docs/bugbot)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Rules and skills"
+    },
+    {
+      "type": "columns",
+      "items": [
+        {
+          "title": "Rules = standing guidance",
+          "markdown": "Short, always-on instructions. Project rules live as `.mdc` files in `.cursor/rules/` (Command Palette → **New Cursor Rule**). User rules live under **Customize → Rules**. You can also add an `AGENTS.md` at the project root.\n\nRules apply to Agent, Ask, Plan, and Debug — **not** Tab or Inline Edit.\n\nDocs: [Rules](https://cursor.com/docs/rules)."
+        },
+        {
+          "title": "Skills = playbooks",
+          "markdown": "Repeatable multi-step workflows. Type `/create-skill` in chat, or add `SKILL.md` under `.cursor/skills/your-skill-name/`. Run a skill with `/skill-name`.\n\nUse a rule for “always do X.” Use a skill for “here is how we do this whole workflow.”\n\nDocs: [Skills](https://cursor.com/docs/skills)."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Models and shortcuts"
+    },
+    {
+      "type": "text",
+      "markdown": "Use the model picker in the chat/agent panel, or cycle models with **Cmd+/** (Mac) / **Ctrl+/** (Windows/Linux). **Auto** lets Cursor Router pick a model. The selection persists until you change it. See [Available models](https://cursor.com/help/models-and-usage/available-models)."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Action",
+        "Mac",
+        "Windows / Linux"
+      ],
+      "rows": [
+        [
+          "Toggle Agent / sidepanel",
+          "Cmd+I or Cmd+L",
+          "Ctrl+I or Ctrl+L"
+        ],
+        [
+          "Inline edit",
+          "Cmd+K",
+          "Ctrl+K"
+        ],
+        [
+          "Mode menu",
+          "Cmd+.",
+          "Ctrl+."
+        ],
+        [
+          "Cycle Agent modes",
+          "Shift+Tab",
+          "Shift+Tab"
+        ],
+        [
+          "Cycle models",
+          "Cmd+/",
+          "Ctrl+/"
+        ],
+        [
+          "Accept Tab suggestion",
+          "Tab",
+          "Tab"
+        ],
+        [
+          "Customize shortcuts",
+          "Cmd+R then Cmd+S",
+          "Ctrl+R then Ctrl+S"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "markdown": "Full list: [Keyboard shortcuts](https://cursor.com/help/customization/keyboard-shortcuts)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Common how-tos"
+    },
+    {
+      "type": "accordion",
+      "items": [
+        {
+          "title": "How do I open chat or Agent?",
+          "markdown": "Mac: **Cmd+I** or **Cmd+L**. Windows/Linux: **Ctrl+I** or **Ctrl+L**. Type a task and press Return. Attach files with `@`."
+        },
+        {
+          "title": "How do I switch models?",
+          "markdown": "Use the model picker, or **Cmd+/** / **Ctrl+/**. Choose **Auto** to let Cursor Router pick. See [Available models](https://cursor.com/help/models-and-usage/available-models)."
+        },
+        {
+          "title": "How do I add project rules?",
+          "markdown": "Command Palette → **New Cursor Rule**, saved as `.mdc` in `.cursor/rules/`. User-wide rules: **Customize → Rules**. Optional: `AGENTS.md` in the project root. See [Rules](https://cursor.com/docs/rules)."
+        },
+        {
+          "title": "How do I add a skill?",
+          "markdown": "Type `/create-skill` in chat, or add `SKILL.md` under `.cursor/skills/your-skill-name/`. Invoke it with `/skill-name`. See [Skills](https://cursor.com/docs/skills)."
+        },
+        {
+          "title": "How do I start a Cloud Agent?",
+          "markdown": "In Desktop, choose **Cloud** under the agent input, or go to [cursor.com/agents](https://cursor.com/agents). An admin must connect source control first. See [Cloud Agents help](https://cursor.com/help/ai-features/cloud-agents)."
+        },
+        {
+          "title": "How do I undo Agent edits?",
+          "markdown": "Review the diff view. Hover a previous message and click **Restore Checkpoint**. That rolls files back; the chat messages stay. Prefer Git for anything you want to keep or share."
+        },
+        {
+          "title": "Bugbot is silent on our PRs. What should I check?",
+          "markdown": "Confirm the repo is connected in Automations, that Bugbot is enabled for that repository, and that you are not relying on `.cursor/rules/` (Bugbot ignores those). Use `.cursor/BUGBOT.md` or Automations rules. Docs: [Bugbot](https://cursor.com/docs/bugbot)."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Ask a better follow-up"
+    },
+    {
+      "type": "text",
+      "markdown": "`@cursor help` with no extra detail only gets an overview. A specific question gets a precise walkthrough. Include the product, the goal, where you are, and what already happened."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Product:** Desktop Agent, Cloud Agent, CLI, Bugbot, billing, or install",
+        "**What you want:** e.g. switch models, write a project rule, Bugbot not commenting",
+        "**Where you are:** Mac / Windows / Linux, Cursor version if relevant",
+        "**What already happened:** error text, Request ID, or a short description of the screen"
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "How do I make Agent always use TypeScript and our API error format?",
+      "author": "A follow-up that works well"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Practice checklist"
+    },
+    {
+      "type": "checklist",
+      "title": "Get oriented in Cursor",
+      "items": [
+        {
+          "text": "Opened the official docs or Help Center once",
+          "checked": false
+        },
+        {
+          "text": "Tried Agent, Ask, and Plan (Shift+Tab)",
+          "checked": false
+        },
+        {
+          "text": "Attached a file with @ in a chat",
+          "checked": false
+        },
+        {
+          "text": "Know where Cloud vs Desktop is chosen",
+          "checked": false
+        },
+        {
+          "text": "Know the difference between a rule and a skill",
+          "checked": false
+        },
+        {
+          "text": "If reporting a bug: version, OS, and Request ID ready",
+          "checked": false
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "style": "success",
+      "title": "You have a map",
+      "text": "Use Desktop Agent for local edits, Cloud Agents for isolated PR work, the CLI in the terminal, and Bugbot on pull requests. When you get stuck, start at cursor.com/docs or cursor.com/help — and include a Request ID if you are reporting a bug."
+    }
+  ]
+}
