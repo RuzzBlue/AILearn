@@ -23,6 +23,7 @@ AILearn/
 └─ lessons/               Your lesson .json files live here
    ├─ demo-ai-prompting-mastery.json   Full showcase demo (all section types)
    ├─ python-virtualenv-setup.json     A second real-world example
+   ├─ cursor-help.json                 Cursor product help (Agent, Cloud, CLI, Bugbot)
    └─ _TEMPLATE.json                    Reference template (hidden from the
                                          library because its name starts with "_")
 ```
